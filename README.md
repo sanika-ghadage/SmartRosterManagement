@@ -41,7 +41,7 @@
 | **Automated Verification** | **23** Pytest unit/integration tests + **8** Vitest UI tests + Ruff, ESLint & `tsc` checks |
 
 <details>
-<summary><strong>Table of Contents (20 Sections + 8 Assessment Answers)</strong></summary>
+<summary><strong>Table of Contents (20 Sections)</strong></summary>
 
 1. [Project Overview](#1-project-overview)
 2. [Problem Statement](#2-problem-statement)
