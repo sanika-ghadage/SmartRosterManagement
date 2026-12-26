@@ -452,7 +452,9 @@ Connect GitHub to Render securely via Render's native GitHub Auto-Deploy integra
   3. **Coverage & Conflicts (`/conflicts`)** — Mandatory vs. soft warnings, ranked backups & affected-date partial regeneration
   4. **Reports (`/reports`)** — 8 database-backed reports with CSV & `.xlsx` downloads
 
-*(Add static PNG screenshots here before final archiving if desired.)*
+<img width="1917" height="907" alt="Screenshot 2026-12-26 214525" src="https://github.com/user-attachments/assets/df4628a1-f490-433a-a424-a8175c73beea" />
+<img width="1917" height="907" alt="Screenshot 2026-12-26 214525" src="https://github.com/user-attachments/assets/1cc93f84-3f21-4b25-b715-27e0930f91af" />
+
 
 ---
 
