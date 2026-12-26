@@ -20,7 +20,7 @@
 
 ---
 
-[Live Application](https://smart-roster-frontend-cuc7.onrender.com) · [GitHub Repository](https://github.com/sanika-ghadage/SmartRosterManagement) · [Assessment Q&A](#assessment-qa-datastraw-tech-internship) · [Demo Credentials](#18-demo-credentials) · [Render Setup](#16-render-deployment-step-by-step--free-tier-limits)
+[Live Application](https://smart-roster-frontend-cuc7.onrender.com) · [GitHub Repository](https://github.com/sanika-ghadage/SmartRosterManagement) · [Demo Credentials](#18-demo-credentials) · [Render Setup](#16-render-deployment-step-by-step--free-tier-limits)
 
 </div>
 
@@ -63,7 +63,7 @@
 18. [Demo Credentials](#18-demo-credentials)
 19. [Live Application & Screenshots](#19-live-application--screenshots)
 20. [Known Limitations](#20-known-limitations)
-- [Assessment Q&A (Q1–Q8)](#assessment-qa-datastraw-tech-internship)
+
 
 </details>
 
