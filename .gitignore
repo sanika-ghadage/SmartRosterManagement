@@ -1,0 +1,44 @@
+# Environment
+.env
+.env.local
+.env.production
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local temp / test artifacts
+*.db
+*.sqlite
+*.sqlite3
+exports/
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+[project]
+name = "smart-roster-backend"
+version = "1.0.0"
+description = "Smart Roster Management System - FastAPI Backend"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: smart-roster-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartroster}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartroster_local_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-smartroster}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - smart_roster_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartroster} -d ${POSTGRES_DB:-smartroster}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - smart_roster_net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart-roster-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-smartroster}:${POSTGRES_PASSWORD:-smartroster_local_pass}@db:5432/${POSTGRES_DB:-smartroster}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-docker-dev-secret-key-please-override-in-prod-32chars}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-admin@smartroster.app}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-Admin@123}
+      DEMO_OPS_EMAIL: ${DEMO_OPS_EMAIL:-ops@smartroster.app}
+      DEMO_OPS_PASSWORD: ${DEMO_OPS_PASSWORD:-OpsManager@123}
+      DEMO_POD_LEAD_EMAIL: ${DEMO_POD_LEAD_EMAIL:-lead.aura@smartroster.app}
+      DEMO_POD_LEAD_PASSWORD: ${DEMO_POD_LEAD_PASSWORD:-PodLead@123}
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    networks:
+      - smart_roster_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: smart-roster-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8000
+      NGINX_PORT: "80"
+    ports:
+      - "3000:80"
+    networks:
+      - smart_roster_net
+
+volumes:
+  smart_roster_pgdata:
+    name: smart_roster_pgdata
+
+networks:
+  smart_roster_net:
+    driver: bridge
